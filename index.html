@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#026d5b">
+<meta name="apple-mobile-web-app-title" content="Newsletter">
+<title>Newsletter de l’atelier</title>
+<!-- Page d'accès à l'outil newsletter (newsletter.latelier-cet.com), hébergée sur GitHub Pages.
+     Elle affiche l'appli Apps Script en plein écran : l'adresse reste newsletter.latelier-cet.com
+     et on évite l'erreur Google « Impossible d'ouvrir le fichier » (/u/1/) des navigateurs
+     connectés à plusieurs comptes Google.
+     Seule ligne à adapter : APPLI ci-dessous (URL du déploiement, qui se termine par /exec). -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #ebe5db; }
+  iframe { position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  .msg { font: 16px/1.5 Arial, Helvetica, sans-serif; color: #2b2b2b; max-width: 520px; margin: 15vh auto 0; padding: 0 20px; }
+</style>
+</head>
+<body>
+<iframe id="appli" title="Newsletter de l’atelier" allow="clipboard-write; clipboard-read"></iframe>
+<noscript><p class="msg">Activez JavaScript pour utiliser l’outil newsletter.</p></noscript>
+<script>
+(function () {
+  var APPLI = 'https://script.google.com/macros/s/AKfycbxgXPozQOY6vJd16-Gck71aRLGy1ZSJ1uIixt6n_rVunStuwSXQNsbAQm_T8pQ73jlFDg/exec';
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(APPLI)) {
+    document.body.innerHTML = '<p class="msg">L’adresse de l’outil n’est pas encore renseignée dans cette page (variable APPLI du fichier index.html).</p>';
+    return;
+  }
+  document.getElementById('appli').src = APPLI;
+})();
+</script>
+</body>
+</html>
